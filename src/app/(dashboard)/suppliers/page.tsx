@@ -183,7 +183,7 @@ export default function SuppliersPage() {
         </Select>
       </FilterBar>
       <GenericDataTable data={paged} columns={columns} pagination={{ page, pageSize, total: filtered.length, onPageChange: setPage, onPageSizeChange: setPageSize }} rowKey={(r) => r.id} onRowClick={(r) => router.push(`/suppliers/${r.id}`)} emptyTitle="暂无供应商" emptyDescription="点击右上角「新建供应商」添加" />
-      <SupplierFormDialog open={formOpen} onOpenChange={setFormOpen} supplier={editing} onSave={handleSave} />
+      <SupplierFormDialog key={editing?.id || "new"} open={formOpen} onOpenChange={setFormOpen} supplier={editing} onSave={handleSave} />
       <ImportDialog
         open={importOpen}
         onOpenChange={setImportOpen}
@@ -227,15 +227,8 @@ export function StarRating({ value, onChange, readOnly, size = 20 }: { value: nu
 }
 
 function SupplierFormDialog({ open, onOpenChange, supplier, onSave }: { open: boolean; onOpenChange: (o: boolean) => void; supplier: Supplier | null; onSave: (d: Partial<Supplier>) => void }) {
-  const [form, setForm] = useState<Partial<Supplier>>({});
+  const [form, setForm] = useState<Partial<Supplier>>(() => supplier ? { ...supplier } : { name: "", name_en: "", contact_person: "", contact_email: "", contact_phone: "", country: "", address: "", level: "normal", status: "active", main_category: [], lead_time_days: 15, quality_rating: 3, payment_terms: "T/T 30天", notes: "" });
   const [categoryInput, setCategoryInput] = useState("");
-
-  useEffect(() => {
-    if (open) {
-      setForm(supplier ? { ...supplier } : { name: "", name_en: "", contact_person: "", contact_email: "", contact_phone: "", country: "", address: "", level: "normal", status: "active", main_category: [], lead_time_days: 15, quality_rating: 3, payment_terms: "T/T 30天", notes: "" });
-      setCategoryInput("");
-    }
-  }, [open, supplier]);
 
   const addCategory = () => {
     if (!categoryInput.trim()) return;

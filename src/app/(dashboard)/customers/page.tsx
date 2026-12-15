@@ -324,17 +324,7 @@ function CustomerFormDialog({ open, onOpenChange, customer, onSave }: {
   customer: Customer | null;
   onSave: (data: Partial<Customer>) => void;
 }) {
-  const [form, setForm] = useState<Partial<Customer>>({});
-
-  useEffect(() => {
-    if (open) {
-      setForm(customer ? { ...customer } : {
-        name: "", name_en: "", contact_person: "", contact_email: "", contact_phone: "",
-        country: "", address: "", website: "", level: "normal", status: "active",
-        credit_limit: 0, payment_terms: "T/T", preferred_currency: "USD", notes: "",
-      });
-    }
-  }, [open, customer]);
+  const [form, setForm] = useState<Partial<Customer>>(() => customer ? { ...customer } : { name: "", name_en: "", contact_person: "", contact_email: "", contact_phone: "", country: "", address: "", website: "", level: "normal", status: "active", credit_limit: 0, payment_terms: "T/T", preferred_currency: "USD", notes: "" });
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

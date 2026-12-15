@@ -39,21 +39,6 @@ export function EntitySelector({
   const [items, setItems] = useState<any[]>([]);
   const [selectedName, setSelectedName] = useState("");
 
-  useEffect(() => {
-    if (value) fetchData("");
-  }, [value]);
-
-  useEffect(() => {
-    if (open) fetchData(search);
-  }, [open]);
-
-  useEffect(() => {
-    if (open && search !== "") {
-      const timer = setTimeout(() => fetchData(search), 300);
-      return () => clearTimeout(timer);
-    }
-  }, [search]);
-
   const fetchData = async (s: string) => {
     try {
       const data = await fetchTable(table, s, searchFields);
@@ -66,6 +51,28 @@ export function EntitySelector({
       console.error("EntitySelector fetch error:", e);
     }
   };
+
+  useEffect(() => {
+    if (value) {
+      const timer = setTimeout(() => fetchData(""), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [value]);
+
+  useEffect(() => {
+    if (open) {
+      const timer = setTimeout(() => fetchData(search), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (open && search !== "") {
+      const timer = setTimeout(() => fetchData(search), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [search]);
+
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

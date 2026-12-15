@@ -11,7 +11,7 @@ import { toast } from "sonner";
 
 export interface FormField {
   key: string; label: string;
-  type: "text" | "number" | "select" | "entity-customer" | "entity-supplier" | "entity-product" | "entity-order" | "textarea";
+  type: string;
   required?: boolean; placeholder?: string;
   options?: { value: string; label: string }[]; defaultValue?: any;
 }
@@ -63,7 +63,6 @@ export function GenericFormDialog({ open, onOpenChange, config, onSuccess }: {
   const handleSubmit = async () => {
     setSaving(true);
     const finalForm = { ...formRef.current };
-    console.log("SUBMIT:", JSON.stringify(finalForm));
     
     // 跳过必填校验，直接提交
     
@@ -74,7 +73,6 @@ export function GenericFormDialog({ open, onOpenChange, config, onSuccess }: {
       onOpenChange(false);
       onSuccess?.();
     } catch (err: any) {
-      console.error("CREATE ERROR:", err);
       toast.error(err.message || "创建失败");
     } finally {
       setSaving(false);

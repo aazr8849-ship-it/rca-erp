@@ -1,23 +1,17 @@
 "use client";
-import { useState, useEffect } from "react";
 import { Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
+function getTheme(): "light" | "dark" {
+  if (typeof window === "undefined") return "light";
+  return (localStorage.getItem("theme") as "light" | "dark") || "light";
+}
 
-  useEffect(() => {
-    // 从localStorage读取主题
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark") {
-      document.documentElement.classList.add("dark");
-      setIsDark(true);
-    }
-  }, []);
+export function ThemeToggle() {
+  const isDark = typeof window !== "undefined" && localStorage.getItem("theme") === "dark";
 
   const toggle = () => {
     const newIsDark = !isDark;
-    setIsDark(newIsDark);
     if (newIsDark) {
       document.documentElement.classList.add("dark");
       localStorage.setItem("theme", "dark");
@@ -25,6 +19,7 @@ export function ThemeToggle() {
       document.documentElement.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }
+    window.location.reload();
   };
 
   return (
