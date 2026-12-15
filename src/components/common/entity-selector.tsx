@@ -7,6 +7,7 @@ import { ChevronDown, Search } from "lucide-react";
 
 // Supabase配置（publishable key是公开的，可以硬编码）
 const SUPABASE_URL = "https://odmshppyeeaqgurztpfy.supabase.co";
+import { getAuthHeaders } from "@/lib/supabase-auth";
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_uMcpiqTcs3HUbcZu5asyVw_k_bes_1b";
 
 async function fetchTable(table: string, search: string, searchFields: string[]) {
@@ -16,7 +17,7 @@ async function fetchTable(table: string, search: string, searchFields: string[])
     url += "&or=" + filters;
   }
   const res = await fetch(url, {
-    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY },
+    headers: getAuthHeaders(),
   });
   if (!res.ok) return [];
   return await res.json();
